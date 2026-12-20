@@ -1,4 +1,4 @@
-namespace core;
+namespace collections_bloom_core;
 import std;
 
 fn hash1(s: const u8[:]) -> u64 {

@@ -2,7 +2,7 @@
   "scope": "256 位双哈希布隆过滤器，支持 1..5 轮独立位探针，严格保证已插入元素零假阴性并记录置位数。",
   "domain": "插入 6 个键后在探针数 3 下查询 10 个已插入与未插入键及空键，校验零假阴性与位数组单调性。",
   "mutant": [
-    "if !core::get_bit(bf.bits, pos)",
-    "if core::get_bit(bf.bits, pos)"
+    "if !collections_bloom_core::get_bit(bf.bits, pos)",
+    "if collections_bloom_core::get_bit(bf.bits, pos)"
   ]
 }
