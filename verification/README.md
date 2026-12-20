@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `eb375edcf868193611e6de0c463f0b52f5faf6ac`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `3e9fd91a28824c3284b144b412ca760f8dcd086c`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为256 位双哈希布隆过滤器，支持 1..5 轮独立位探针，严格保证已插入元素零假阴性并记录置位数。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 6 个，为假的有 10 个。
 - 输入边界为插入 6 个键后在探针数 3 下查询 10 个已插入与未插入键及空键，校验零假阴性与位数组单调性。
-- 契约文件 SHA-256 为 `a6ff81bc777cf541315946d6d7eb2124f6b448302507f26f89450734cff8ce64`。
+- 契约文件 SHA-256 为 `6fbba86236a0a093c5602cdfe4b75cd114ac289bd836fcd6fea0ac45cebe8a3f`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `if !core::get_bit(bf.bits, pos)` 改为 `if core::get_bit(bf.bits, pos)` 后，第 0 号观察值出现反例。预期 1，实际 0，后置条件 1。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if !collections_bloom_core::get_bit(bf.bits, pos)` 改为 `if collections_bloom_core::get_bit(bf.bits, pos)` 后，第 0 号观察值出现反例。预期 1，实际 0，后置条件 1。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
