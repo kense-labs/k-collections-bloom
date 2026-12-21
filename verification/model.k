@@ -39,4 +39,15 @@ fn main() {
         law(k, in_set, present, rc == 0);
         k += 1;
     }
+    var bf2 = collections_bloom::BloomFilter { k_hashes: 3, .. };
+    var was1 = false;
+    var was2 = false;
+    let r1 = collections_bloom::add_and_check(bf2, "z0", was1);
+    let r2 = collections_bloom::add_and_check(bf2, "z0", was2);
+    let rm = collections_bloom::merge(bf2, bf);
+    var p0 = false;
+    let _ = collections_bloom::may_contain(bf2, "k0", p0);
+    let bc = collections_bloom::bit_count(bf2);
+    collections_bloom::clear(bf2);
+    law(k, true, r1 == 0 && r2 == 0 && rm == 0 && !was1 && was2, p0 && bc > 0 && collections_bloom::is_empty(bf2));
 }

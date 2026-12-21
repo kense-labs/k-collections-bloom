@@ -3,8 +3,14 @@
 建议导入名为 `collections_bloom`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-may_contain(input, options) -> Result
-bloom_diagnostic(error) -> Diagnostic
+add_key(bf: BloomFilter&, key: const u8[:]) -> i64
+may_contain(bf: BloomFilter&, key: const u8[:], present: bool&) -> i64
+add_and_check(bf: BloomFilter&, key: const u8[:], was_present: bool&) -> i64
+merge(dst: BloomFilter&, src: BloomFilter&) -> i64
+bit_count(bf: BloomFilter&) -> i64
+is_empty(bf: BloomFilter&) -> bool
+clear(bf: BloomFilter&)
+bloom_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

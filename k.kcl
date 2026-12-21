@@ -1,6 +1,6 @@
 package {
     name = "collections_bloom"
-    version = "0.1.3"
+    version = "0.2.0"
     license = "MIT"
     edition = "2026"
     description = "K0096 K 布隆过滤器 (基础库 / 集合与索引)"
